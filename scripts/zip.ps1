@@ -8,6 +8,9 @@ New-Item -ItemType Directory -Force $staging | Out-Null
 try {
   robocopy $root $staging /E /XD node_modules dist coverage .vite /XF *.zip .env .env.* *.pem *.key *.p12 *.pfx | Out-Null
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
-  Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $out -CompressionLevel Optimal
+  # Compress-Archive silently skips hidden folders such as .git. bsdtar preserves
+  # them and chooses ZIP from the output extension.
+  & tar.exe -a -c -f $out -C $staging .
+  if ($LASTEXITCODE -ne 0) { throw "tar failed with exit code $LASTEXITCODE" }
   Write-Output "Created $out"
 } finally { Remove-Item $staging -Recurse -Force -ErrorAction SilentlyContinue }
