@@ -1,0 +1,13 @@
+﻿param([string]$Output = "..\classfolio-submission.zip")
+$ErrorActionPreference = 'Stop'
+$root = Resolve-Path (Join-Path $PSScriptRoot '..')
+$out = [IO.Path]::GetFullPath((Join-Path $root $Output))
+if (Test-Path $out) { Remove-Item $out -Force }
+$staging = Join-Path ([IO.Path]::GetTempPath()) ("classfolio-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Force $staging | Out-Null
+try {
+  robocopy $root $staging /E /XD node_modules dist coverage .vite /XF *.zip .env .env.* *.pem *.key *.p12 *.pfx | Out-Null
+  if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
+  Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $out -CompressionLevel Optimal
+  Write-Output "Created $out"
+} finally { Remove-Item $staging -Recurse -Force -ErrorAction SilentlyContinue }
