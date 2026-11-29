@@ -2,6 +2,13 @@
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $out = [IO.Path]::GetFullPath((Join-Path $root $Output))
+Push-Location $root
+try {
+  & node.exe scripts/loc.mjs --gate
+  if ($LASTEXITCODE -ne 0) { throw "product LOC packaging gate failed" }
+} finally {
+  Pop-Location
+}
 if (Test-Path $out) { Remove-Item $out -Force }
 $staging = Join-Path ([IO.Path]::GetTempPath()) ("classfolio-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Force $staging | Out-Null

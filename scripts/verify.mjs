@@ -9,7 +9,19 @@ try {
   if (!email.endsWith("example.invalid"))
     failures.push(`unsafe commit email: ${email}`);
   const remotes = run("remote");
-  if (remotes) failures.push(`credential remote configured: ${remotes}`);
+  for (const remote of remotes.split(/\r?\n/).filter(Boolean)) {
+    const urls = run("remote", "get-url", "--all", remote)
+      .split(/\r?\n/)
+      .filter(Boolean);
+    for (const url of urls) {
+      const safeHttps = /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+(?:\.git)?$/i.test(
+        url,
+      );
+      const safeSsh = /^git@github\.com:[^/\s]+\/[^/\s]+(?:\.git)?$/i.test(url);
+      if (!safeHttps && !safeSsh)
+        failures.push(`unsafe remote URL configured for ${remote}`);
+    }
+  }
   const tracked = run("ls-files").split(/\r?\n/).filter(Boolean);
   for (const file of tracked) {
     if (/^(node_modules|dist|coverage)\//.test(file))

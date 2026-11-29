@@ -24,6 +24,11 @@ const StudioPage = lazy(() =>
     default: module.StudioPage,
   })),
 );
+const CommandCenterPage = lazy(() =>
+  import("./pages/CommandCenter").then((module) => ({
+    default: module.CommandCenterPage,
+  })),
+);
 
 function RoutedApp() {
   const { loading, error, reset } = useApp();
@@ -62,6 +67,14 @@ function RoutedApp() {
           element={
             <Suspense fallback={<LoadingState label="Loading operations" />}>
               <OperationsPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="command"
+          element={
+            <Suspense fallback={<LoadingState label="Loading command center" />}>
+              <CommandCenterPage />
             </Suspense>
           }
         />

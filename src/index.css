@@ -2280,3 +2280,321 @@ small,
     grid-template-columns: 1fr;
   }
 }
+.command-page {
+  max-width: 1560px;
+}
+.command-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.command-workspaces {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow);
+}
+.command-workspace-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.2rem;
+}
+.command-workspace-intro strong {
+  font-size: 0.75rem;
+}
+.command-workspace-intro small {
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+.command-workspaces > button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: start;
+  width: 100%;
+  padding: 0.65rem 0.55rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+.command-workspaces > button:hover {
+  background: #f7f5fb;
+  color: var(--text);
+}
+.command-workspaces > button.active {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.command-workspaces > button span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.command-workspaces > button strong {
+  color: inherit;
+  font-size: 0.68rem;
+}
+.command-workspaces > button small {
+  color: var(--muted);
+  font-size: 0.54rem;
+  line-height: 1.35;
+}
+.command-workspaces > button em {
+  min-width: 22px;
+  padding: 0.15rem 0.3rem;
+  border-radius: 999px;
+  background: #f1eff5;
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-style: normal;
+  text-align: center;
+}
+.command-workspaces > button.active em {
+  background: white;
+  color: var(--purple);
+}
+.command-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.command-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+}
+.command-section-heading h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+}
+.command-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+.command-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.command-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.command-stat > span {
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+.command-stat > strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.command-stat > small {
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+.command-three-column {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.command-three-column > .card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.command-three-column > .card > span {
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.command-three-column > .card > small {
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+.command-big-number {
+  color: var(--purple);
+  font-size: 1.35rem;
+}
+.command-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.command-card-heading h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.78rem;
+}
+.command-card-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+.command-card-heading > svg {
+  color: var(--purple);
+}
+.command-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.command-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+.command-row-main {
+  min-width: 0;
+  flex: 1;
+}
+.command-row-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.command-row-title strong {
+  font-size: 0.7rem;
+}
+.command-row-main p {
+  margin: 0.2rem 0;
+  color: var(--text);
+  font-size: 0.62rem;
+}
+.command-row-main small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.57rem;
+}
+.command-avatar,
+.command-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.command-alert-icon.warning {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+.command-alert-icon.critical {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.command-safety-notice {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid #efc7c7;
+  border-radius: 9px;
+  background: var(--red-soft);
+  color: var(--red);
+}
+.command-safety-notice strong {
+  font-size: 0.68rem;
+}
+.command-safety-notice p {
+  margin: 0.2rem 0 0;
+  font-size: 0.6rem;
+  line-height: 1.45;
+}
+.command-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.63rem;
+}
+.command-notice.success {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.command-notice button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.58rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.command-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.command-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+@media (max-width: 1200px) {
+  .command-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .command-layout {
+    grid-template-columns: 1fr;
+  }
+  .command-workspaces {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .command-workspace-intro {
+    grid-column: 1 / -1;
+  }
+  .command-three-column {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .command-workspaces {
+    display: flex;
+    max-height: 320px;
+    overflow: auto;
+  }
+  .command-section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .command-stats,
+  .command-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .command-row {
+    align-items: flex-start;
+  }
+}

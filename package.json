@@ -12,6 +12,7 @@
     "typecheck": "tsc -b",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "loc": "node scripts/loc.mjs",
+    "loc:gate": "node scripts/loc.mjs --gate",
     "scan": "node scripts/scan.mjs",
     "verify": "node scripts/verify.mjs",
     "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/zip.ps1",

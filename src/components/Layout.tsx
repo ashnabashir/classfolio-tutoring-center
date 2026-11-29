@@ -17,6 +17,7 @@ import {
   WalletCards,
   Workflow,
   Wrench,
+  PanelsTopLeft,
   X,
 } from "lucide-react";
 import { useApp } from "../app/AppContext";
@@ -35,6 +36,7 @@ const navigation = [
   { to: "/reports", label: "Reports", icon: BarChart3 },
   { to: "/studio", label: "Studio workspace", icon: Wrench },
   { to: "/operations", label: "Operations center", icon: Workflow },
+  { to: "/command", label: "Command center", icon: PanelsTopLeft },
 ];
 
 export function Layout() {
