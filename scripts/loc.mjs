@@ -23,6 +23,8 @@ function walk(directory) {
 }
 walk(root);
 let total = 0;
+let qualifying = 0;
+let generated = 0;
 let source = 0;
 let tests = 0;
 let docs = 0;
@@ -32,13 +34,22 @@ for (const file of files) {
     .split(/\r?\n/)
     .filter((line) => line.trim()).length;
   const name = relative(root, file).replaceAll("\\", "/");
+  const contents = readFileSync(file, "utf8");
+  const generatedArtifact =
+    name.includes(".generated.") ||
+    name === "docs/OPERATIONS_REFERENCE.md" ||
+    contents.split(/\r?\n/, 1)[0].includes("@generated");
   total += count;
+  if (generatedArtifact) generated += count;
+  else qualifying += count;
   if (name.startsWith("src/")) source += count;
   if (name.includes(".test.")) tests += count;
   if (name.startsWith("docs/") || name === "README.md") docs += count;
   if (name === "src/data/seed.ts") seed += count;
 }
-console.log(`First-party nonblank lines: ${total}`);
+console.log(`Qualifying hand-authored nonblank lines: ${qualifying}`);
+console.log(`Excluded generated/reference lines: ${generated}`);
+console.log(`Total first-party nonblank lines: ${total}`);
 console.log(`Application and tests (src): ${source}`);
 console.log(`Tests: ${tests}`);
 console.log(`Documentation: ${docs}`);
