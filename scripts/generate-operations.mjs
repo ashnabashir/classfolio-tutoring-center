@@ -1249,12 +1249,13 @@ const internalWorkflowEntities = new Set([
   "OnboardingProgress",
 ]);
 const iconFor = (name) => {
-  if (/Tutor|Contract|Payroll|Rate/.test(name)) return "people";
+  if (/Enquiry|Admission|Guardian|Tutor|Contract|Rate/.test(name))
+    return "people";
   if (/Lesson|Learning|Homework|Rubric|Assessment|Cohort/.test(name))
     return "learning";
   if (/Schedule|Waitlist|Trial|Availability|Room|Resource|Online/.test(name))
     return "calendar";
-  if (/Credit|Discount|Refund|Expense/.test(name)) return "finance";
+  if (/Credit|Discount|Refund|Expense|Payroll/.test(name)) return "finance";
   if (/Message|Communication|Notification|Portal/.test(name)) return "message";
   if (/Safeguard|Incident|Credential|Document|Permission|Role/.test(name))
     return "shield";

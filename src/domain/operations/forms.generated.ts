@@ -55,7 +55,7 @@ export const operationalWorkspaces: Partial<
     entity: "enquiry",
     title: "Enquiry",
     description: "Prospective-family enquiry before enrollment",
-    icon: "settings",
+    icon: "people",
     createLabel: "Add enquiry",
     emptyTitle: "No enquiry records",
     emptyDescription: "Create the first enquiry record to begin this workflow.",
@@ -259,7 +259,7 @@ export const operationalWorkspaces: Partial<
     entity: "admissionApplication",
     title: "Admission Application",
     description: "Admission decision and enrollment workflow",
-    icon: "settings",
+    icon: "people",
     createLabel: "Add admission application",
     emptyTitle: "No admission application records",
     emptyDescription:
@@ -1230,7 +1230,7 @@ export const operationalWorkspaces: Partial<
     entity: "guardianPortalAccess",
     title: "Guardian Portal Access",
     description: "Guardian portal simulation access",
-    icon: "message",
+    icon: "people",
     createLabel: "Add guardian portal access",
     emptyTitle: "No guardian portal access records",
     emptyDescription:
@@ -6131,7 +6131,7 @@ export const operationalWorkspaces: Partial<
     entity: "payrollRun",
     title: "Payroll Run",
     description: "Tutor payroll approval batch",
-    icon: "people",
+    icon: "finance",
     createLabel: "Add payroll run",
     emptyTitle: "No payroll run records",
     emptyDescription:
