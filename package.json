@@ -14,7 +14,9 @@
     "loc": "node scripts/loc.mjs",
     "scan": "node scripts/scan.mjs",
     "verify": "node scripts/verify.mjs",
-    "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/zip.ps1"
+    "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/zip.ps1",
+    "format": "prettier --write src/**/*.{ts,tsx,css} scripts/*.mjs docs/*.md README.md",
+    "generate:operations": "node scripts/generate-operations.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.83.0",
@@ -32,6 +34,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
+    "prettier": "^3.10.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

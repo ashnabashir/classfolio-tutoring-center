@@ -8,6 +8,6 @@ All people, organizations, contact details, addresses, schools, identifiers, pay
 
 Assistance/tools used and how outputs were reviewed:
 
-____________________________________________________________________
+---
 
-Signed: ____________________    Date: ____________________
+Signed: ____________________ Date: ____________________
