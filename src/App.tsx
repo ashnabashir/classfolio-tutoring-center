@@ -19,6 +19,11 @@ const OperationsPage = lazy(() =>
     default: module.OperationsPage,
   })),
 );
+const StudioPage = lazy(() =>
+  import("./pages/Studio").then((module) => ({
+    default: module.StudioPage,
+  })),
+);
 
 function RoutedApp() {
   const { loading, error, reset } = useApp();
@@ -44,6 +49,14 @@ function RoutedApp() {
         <Route path="timesheets" element={<TimesheetsPage />} />
         <Route path="invoices" element={<InvoicesPage />} />
         <Route path="reports" element={<ReportsPage />} />
+        <Route
+          path="studio"
+          element={
+            <Suspense fallback={<LoadingState label="Loading studio" />}>
+              <StudioPage />
+            </Suspense>
+          }
+        />
         <Route
           path="operations"
           element={

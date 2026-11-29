@@ -16,6 +16,7 @@ import {
   Users,
   WalletCards,
   Workflow,
+  Wrench,
   X,
 } from "lucide-react";
 import { useApp } from "../app/AppContext";
@@ -32,6 +33,7 @@ const navigation = [
   { to: "/timesheets", label: "Tutor pay", icon: TimerReset },
   { to: "/invoices", label: "Invoices", icon: ReceiptText },
   { to: "/reports", label: "Reports", icon: BarChart3 },
+  { to: "/studio", label: "Studio workspace", icon: Wrench },
   { to: "/operations", label: "Operations center", icon: Workflow },
 ];
 
